@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vectorless-rag"
+version = "1.0.0"
+description = "Vectorless RAG in Python: PageIndex-style section tree retrieval over Markdown/PDF notes with an LLM navigator (Ollama or mock) and a BM25 benchmark. No embeddings, no vector database."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Pardeep Patel" }]
+keywords = ["vectorless-rag", "rag", "pageindex", "tree-retrieval", "ollama", "bm25", "llm", "python"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5", "pypdf>=4"]
+
+[project.scripts]
+vrag = "vectorless_rag.cli:main"
+
+[project.urls]
+Homepage = "https://getprojects.org/vectorless-rag-python/"
+Source = "https://github.com/GetProjectsIdea/Vectorless-RAG-Python"
+
+[tool.setuptools.packages.find]
+include = ["vectorless_rag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "E731"]
