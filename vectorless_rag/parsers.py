@@ -132,8 +132,6 @@ def build_tree(
         if current is root and text.strip() and not root.children:
             current = new_child(root, 1, "Introduction", page)
             stack.append((min((x[1] for x in found), default=1), current))
-        elif current is root and text.strip():
-            continue  # unreachable in practice: text after a heading belongs to that heading
         body[current.node_id].append((page, text))
 
     for node in root.walk():

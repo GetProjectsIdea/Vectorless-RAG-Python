@@ -31,6 +31,7 @@ def _llm_args(sp: argparse.ArgumentParser) -> None:
     sp.add_argument("--llm", choices=["mock", "ollama"], default="mock", help="navigator backend (default: mock)")
     sp.add_argument("--model", default=None, help="Ollama model, e.g. qwen2.5:1.5b or llama3.2:3b")
     sp.add_argument("--host", default=None, help="Ollama host (default http://localhost:11434)")
+    sp.add_argument("--timeout", type=float, default=120.0, help="seconds to wait for each LLM reply")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -90,7 +91,9 @@ def main(argv: list[str] | None = None) -> int:
             print(load_tree(args.file).outline(show_summary=args.summaries))
         elif args.cmd == "ask":
             tree = load_tree(args.file)
-            nav = TreeNavigator(tree, get_llm(args.llm, args.model, args.host), max_select=args.max_select)
+            nav = TreeNavigator(
+                tree, get_llm(args.llm, args.model, args.host, args.timeout), max_select=args.max_select
+            )
             ans = nav.answer(args.question)
             if args.json:
                 print(json.dumps(ans.to_dict(), indent=2, ensure_ascii=False))
@@ -110,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
             for chunk, score in BM25Retriever(load_tree(args.file)).retrieve(args.question, args.k):
                 print(f"[{score:6.2f}] chunk {chunk.chunk_id} ({chunk.pages}): {chunk.text[:110]}...")
         elif args.cmd == "eval":
-            llm = get_llm(args.llm, args.model, args.host)
+            llm = get_llm(args.llm, args.model, args.host, args.timeout)
 
             def progress(q, tree_row, bm_row):
                 mark = lambda ok: "ok " if ok else "-- "  # noqa: E731

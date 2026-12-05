@@ -185,10 +185,10 @@ class ScriptedLLM:
         return self.replies.pop(0)
 
 
-def get_llm(name: str = "mock", model: str | None = None, host: str | None = None) -> LLM:
+def get_llm(name: str = "mock", model: str | None = None, host: str | None = None, timeout: float = 120.0) -> LLM:
     name = name.lower()
     if name == "mock":
         return MockLLM()
     if name == "ollama":
-        return OllamaLLM(model=model or os.environ.get("VRAG_MODEL", "qwen2.5:1.5b"), host=host)
+        return OllamaLLM(model=model or os.environ.get("VRAG_MODEL", "qwen2.5:1.5b"), host=host, timeout=timeout)
     raise ValueError(f"Unknown LLM backend: {name!r} (use 'mock' or 'ollama')")

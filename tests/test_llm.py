@@ -84,8 +84,9 @@ def test_scripted_llm_records_prompts():
 def test_protocol_and_factory():
     assert isinstance(MockLLM(), LLM)
     assert isinstance(get_llm("mock"), MockLLM)
-    o = get_llm("ollama", model="llama3.2:3b", host="localhost:9999")
+    o = get_llm("ollama", model="llama3.2:3b", host="localhost:9999", timeout=5)
     assert isinstance(o, OllamaLLM) and o.model == "llama3.2:3b" and o.host == "http://localhost:9999"
+    assert o.timeout == 5
     with pytest.raises(ValueError):
         get_llm("gpt")
 
